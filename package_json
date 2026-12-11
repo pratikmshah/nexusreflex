@@ -1,0 +1,18 @@
+{
+  "name": "nexus-reflex-trainer",
+  "version": "1.0.0",
+  "description": "Esports Aim, Keybind & Controller Reflex Trainer with real-time telemetry and multi-theme support.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "aim-trainer",
+    "reflex-trainer",
+    "esports",
+    "gamepad",
+    "keybinds",
+    "gaming"
+  ],
+  "license": "MIT"
+}

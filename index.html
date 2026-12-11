@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUS // REFLEX — Aim, Keybind & Controller Trainer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --color-cyber-bg: #0b0f19;
+            --color-cyber-panel: #111827;
+            --color-cyber-card: #1e293b;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+
+        .keycap {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #334155;
+            box-shadow: 0 6px 0 #090d16, 0 10px 24px rgba(0, 0, 0, 0.55);
+            transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+        }
+        .keycap-active {
+            border-color: #06b6d4;
+            color: #22d3ee;
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #0891b2, 0 0 22px rgba(6, 182, 212, 0.45);
+        }
+        .keycap-success {
+            border-color: #10b981;
+            background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+            transform: scale(1.09);
+            box-shadow: 0 6px 0 #047857, 0 0 32px rgba(16, 185, 129, 0.65);
+        }
+        .keycap-error {
+            border-color: #f43f5e;
+            background: linear-gradient(180deg, #881337 0%, #4c0519 100%);
+            box-shadow: 0 6px 0 #be123c, 0 0 32px rgba(244, 63, 94, 0.65);
+        }
+        .shake-error {
+            animation: shakeError 0.24s ease-in-out;
+        }
+
+        /* ========================================================= */
+        /* CLASSIC 2003 STEAM THEME OVERRIDES                        */
+        /* ========================================================= */
+        body.theme-steam {
+            background-color: #3e4637 !important;
+            color: #d8ded3 !important;
+        }
+        body.theme-steam aside,
+        body.theme-steam .bg-cyber-panel {
+            background-color: #4c5844 !important;
+            border-color: #626d5c !important;
+            box-shadow: inset 1px 1px 0 #6e7b66, inset -1px -1px 0 #282e22;
+        }
+        body.theme-steam .bg-cyber-card,
+        body.theme-steam .keycap {
+            background: #3e4637 !important;
+            border-color: #282e22 !important;
+            box-shadow: inset 1px 1px 0 #282e22, inset -1px -1px 0 #687361;
+        }
+        body.theme-steam .bg-slate-900,
+        body.theme-steam .bg-slate-900\/80,
+        body.theme-steam select {
+            background-color: #32392c !important;
+            border-color: #252b20 !important;
+            color: #d8ded3 !important;
+        }
+        body.theme-steam #aim-arena-wrapper,
+        body.theme-steam #key-stage-wrapper,
+        body.theme-steam #ctrl-stage-wrapper {
+            background-color: #282e22 !important;
+            border-color: #687361 !important;
+            box-shadow: inset 2px 2px 0 #1c2018, inset -1px -1px 0 #687361;
+        }
+        body.theme-steam .border-slate-800,
+        body.theme-steam .border-slate-800\/90,
+        body.theme-steam .border-slate-800\/80,
+        body.theme-steam .border-slate-700,
+        body.theme-steam .border-slate-700\/70 {
+            border-color: #626d5c !important;
+        }
+        body.theme-steam .text-cyan-400,
+        body.theme-steam .text-purple-400,
+        body.theme-steam .text-amber-400,
+        body.theme-steam .text-emerald-400 {
+            color: #c4b550 !important;
+        }
+        body.theme-steam .text-slate-400,
+        body.theme-steam .text-slate-500 {
+            color: #a0aa95 !important;
+        }
+        body.theme-steam .bg-cyan-500,
+        body.theme-steam .bg-purple-600,
+        body.theme-steam .bg-amber-500 {
+            background-color: #968831 !important;
+            color: #181c14 !important;
+            border: 1px solid #c4b550 !important;
+            box-shadow: none !important;
+        }
+        body.theme-steam .bg-cyan-500:hover,
+        body.theme-steam .bg-purple-600:hover,
+        body.theme-steam .bg-amber-500:hover {
+            background-color: #c4b550 !important;
+        }
+        body.theme-steam .keycap-active {
+            border-color: #c4b550 !important;
+            color: #c4b550 !important;
+            box-shadow: 0 0 14px rgba(196, 181, 80, 0.45) !important;
+        }
+        body.theme-steam .keycap-success {
+            background: #4e6338 !important;
+            border-color: #95b865 !important;
+        }
+        body.theme-steam input[type="range"] {
+            accent-color: #c4b550;
+        }
+        body.theme-steam #toast {
+            background-color: #4c5844 !important;
+            border-color: #c4b550 !important;
+            color: #c4b550 !important;
+        }
+
+        /* ========================================================= */
+        /* GTA 6 / VICE CITY NEON TWILIGHT THEME OVERRIDES           */
+        /* ========================================================= */
+        body.theme-vice {
+            background: linear-gradient(135deg, #120724 0%, #1d0b38 55%, #2a0d3c 100%) !important;
+            color: #fdf2f8 !important;
+        }
+        body.theme-vice aside,
+        body.theme-vice .bg-cyber-panel {
+            background-color: rgba(27, 12, 51, 0.92) !important;
+            border-color: rgba(244, 63, 158, 0.38) !important;
+            box-shadow: 0 8px 28px rgba(10, 3, 24, 0.55), inset 0 1px 0 rgba(255, 113, 206, 0.16);
+        }
+        body.theme-vice .bg-cyber-card,
+        body.theme-vice .keycap {
+            background: linear-gradient(180deg, #2b134d 0%, #1b0a33 100%) !important;
+            border-color: rgba(1, 205, 254, 0.4) !important;
+            box-shadow: 0 6px 0 #100422, 0 0 18px rgba(255, 113, 206, 0.18);
+        }
+        body.theme-vice .bg-slate-900,
+        body.theme-vice .bg-slate-900\/80,
+        body.theme-vice select {
+            background-color: #16082b !important;
+            border-color: rgba(255, 113, 206, 0.32) !important;
+            color: #fce7f3 !important;
+        }
+        body.theme-vice #aim-arena-wrapper,
+        body.theme-vice #key-stage-wrapper,
+        body.theme-vice #ctrl-stage-wrapper {
+            background: radial-gradient(circle at 50% 85%, #34114b 0%, #130626 70%, #0b0317 100%) !important;
+            border-color: rgba(255, 113, 206, 0.45) !important;
+            box-shadow: inset 0 0 36px rgba(255, 113, 206, 0.12);
+        }
+        body.theme-vice .border-slate-800,
+        body.theme-vice .border-slate-800\/90,
+        body.theme-vice .border-slate-800\/80,
+        body.theme-vice .border-slate-700,
+        body.theme-vice .border-slate-700\/70 {
+            border-color: rgba(255, 113, 206, 0.3) !important;
+        }
+        body.theme-vice .text-cyan-400 {
+            color: #01cdfe !important;
+        }
+        body.theme-vice .text-purple-400 {
+            color: #ff71ce !important;
+        }
+        body.theme-vice .text-amber-400 {
+            color: #ffb86c !important;
+        }
+        body.theme-vice .text-emerald-400 {
+            color: #05ffa1 !important;
+        }
+        body.theme-vice .text-slate-400,
+        body.theme-vice .text-slate-500 {
+            color: #d8b4fe !important;
+        }
+        body.theme-vice .bg-cyan-500,
+        body.theme-vice .bg-purple-600 {
+            background: linear-gradient(90deg, #ff4ecd 0%, #ff7b54 100%) !important;
+            color: #140524 !important;
+            border: 1px solid #ff9ce3 !important;
+            box-shadow: 0 0 18px rgba(255, 78, 205, 0.45) !important;
+        }
+        body.theme-vice .bg-amber-500 {
+            background-color: #01cdfe !important;
+            color: #120724 !important;
+            border: 1px solid #7ee8ff !important;
+        }
+        body.theme-vice .keycap-active {
+            border-color: #01cdfe !important;
+            color: #01cdfe !important;
+            box-shadow: 0 3px 0 #0284c7, 0 0 22px rgba(1, 205, 254, 0.55) !important;
+        }
+        body.theme-vice .keycap-success {
+            background: linear-gradient(180deg, #059669 0%, #064e3b 100%) !important;
+            border-color: #05ffa1 !important;
+            box-shadow: 0 6px 0 #047857, 0 0 28px rgba(5, 255, 161, 0.6) !important;
+        }
+        body.theme-vice input[type="range"] {
+            accent-color: #ff71ce;
+        }
+        body.theme-vice #toast {
+            background-color: #260f47 !important;
+            border-color: #ff71ce !important;
+            color: #ff9ce3 !important;
+        }
+
+        /* ========================================================= */
+        /* CLASSIC 1985 NES THEME OVERRIDES                          */
+        /* ========================================================= */
+        body.theme-nes {
+            background-color: #bcbcbc !important;
+            color: #181818 !important;
+        }
+        body.theme-nes aside,
+        body.theme-nes .bg-cyber-panel {
+            background-color: #d8d8d8 !important;
+            border-color: #4a4a4a !important;
+            box-shadow: inset 2px 2px 0 #f4f4f4, inset -2px -2px 0 #787878;
+        }
+        body.theme-nes .bg-cyber-card,
+        body.theme-nes .keycap {
+            background: #222222 !important;
+            border-color: #000000 !important;
+            color: #f8f8f8 !important;
+            box-shadow: 0 5px 0 #000000, inset 0 1px 0 #555555;
+        }
+        body.theme-nes .bg-slate-900,
+        body.theme-nes .bg-slate-900\/80,
+        body.theme-nes select {
+            background-color: #2b2b2b !important;
+            border-color: #000000 !important;
+            color: #f4f4f4 !important;
+        }
+        body.theme-nes #aim-arena-wrapper,
+        body.theme-nes #key-stage-wrapper,
+        body.theme-nes #ctrl-stage-wrapper {
+            background-color: #111111 !important;
+            border-color: #4a4a4a !important;
+            box-shadow: inset 3px 3px 0 #000000;
+        }
+        body.theme-nes .border-slate-800,
+        body.theme-nes .border-slate-800\/90,
+        body.theme-nes .border-slate-800\/80,
+        body.theme-nes .border-slate-700,
+        body.theme-nes .border-slate-700\/70 {
+            border-color: #666666 !important;
+        }
+        body.theme-nes .text-white {
+            color: #141414 !important;
+        }
+        body.theme-nes .keycap .text-white,
+        body.theme-nes #aim-overlay .text-white,
+        body.theme-nes #history-tbody .text-white,
+        body.theme-nes .bg-cyber-card .text-white,
+        body.theme-nes #ctrl-prompt-card {
+            color: #f8f8f8 !important;
+        }
+        body.theme-nes .text-cyan-400,
+        body.theme-nes .text-purple-400,
+        body.theme-nes .text-amber-400 {
+            color: #d82800 !important;
+        }
+        body.theme-nes .text-emerald-400 {
+            color: #00a800 !important;
+        }
+        body.theme-nes .text-slate-400,
+        body.theme-nes .text-slate-500,
+        body.theme-nes .text-slate-300 {
+            color: #424242 !important;
+        }
+        body.theme-nes .bg-cyber-card .text-slate-400,
+        body.theme-nes #key-stage-wrapper .text-slate-400,
+        body.theme-nes #ctrl-stage-wrapper .text-slate-400 {
+            color: #b8b8b8 !important;
+        }
+        body.theme-nes .bg-cyan-500,
+        body.theme-nes .bg-purple-600,
+        body.theme-nes .bg-amber-500 {
+            background-color: #d82800 !important;
+            color: #ffffff !important;
+            border: 1px solid #881400 !important;
+            box-shadow: none !important;
+        }
+        body.theme-nes .keycap-active {
+            border-color: #fc9838 !important;
+            color: #fc9838 !important;
+        }
+        body.theme-nes .keycap-success {
+            background: #007800 !important;
+            border-color: #00a800 !important;
+        }
+        body.theme-nes input[type="range"] {
+            accent-color: #d82800;
+        }
+        body.theme-nes #toast {
+            background-color: #181818 !important;
+            border-color: #d82800 !important;
+            color: #f8f8f8 !important;
+        }
+
+        /* ========================================================= */
+        /* CLASSIC SNES (NA PURPLE / LILAC) THEME OVERRIDES          */
+        /* ========================================================= */
+        body.theme-snes {
+            background-color: #b7b5c4 !important;
+            color: #232130 !important;
+        }
+        body.theme-snes aside,
+        body.theme-snes .bg-cyber-panel {
+            background-color: #cdcbe0 !important;
+            border-color: #7c779c !important;
+            box-shadow: inset 1px 1px 0 #eae8f5, inset -1px -1px 0 #8a85a8;
+        }
+        body.theme-snes .bg-cyber-card,
+        body.theme-snes .keycap {
+            background: linear-gradient(180deg, #9b95c9 0%, #5b5394 100%) !important;
+            border-color: #3f386b !important;
+            color: #f8f7fc !important;
+            box-shadow: 0 5px 0 #342e59, inset 0 1px 0 #c6c2e6;
+        }
+        body.theme-snes .bg-slate-900,
+        body.theme-snes .bg-slate-900\/80,
+        body.theme-snes select {
+            background-color: #464166 !important;
+            border-color: #322e4a !important;
+            color: #f4f2fa !important;
+        }
+        body.theme-snes #aim-arena-wrapper,
+        body.theme-snes #key-stage-wrapper,
+        body.theme-snes #ctrl-stage-wrapper {
+            background-color: #211e33 !important;
+            border-color: #6b6594 !important;
+            box-shadow: inset 0 2px 12px rgba(15, 13, 26, 0.7);
+        }
+        body.theme-snes .border-slate-800,
+        body.theme-snes .border-slate-800\/90,
+        body.theme-snes .border-slate-800\/80,
+        body.theme-snes .border-slate-700,
+        body.theme-snes .border-slate-700\/70 {
+            border-color: #7c779c !important;
+        }
+        body.theme-snes .text-white {
+            color: #232130 !important;
+        }
+        body.theme-snes .keycap .text-white,
+        body.theme-snes #aim-overlay .text-white,
+        body.theme-snes #history-tbody .text-white,
+        body.theme-snes .bg-cyber-card .text-white,
+        body.theme-snes #ctrl-prompt-card {
+            color: #f8f7fc !important;
+        }
+        body.theme-snes .text-cyan-400,
+        body.theme-snes .text-purple-400 {
+            color: #4f43ae !important;
+        }
+        body.theme-snes .text-amber-400 {
+            color: #7c3aed !important;
+        }
+        body.theme-snes .text-emerald-400 {
+            color: #15803d !important;
+        }
+        body.theme-snes .text-slate-400,
+        body.theme-snes .text-slate-500,
+        body.theme-snes .text-slate-300 {
+            color: #4b4763 !important;
+        }
+        body.theme-snes .bg-cyber-card .text-slate-400,
+        body.theme-snes #key-stage-wrapper .text-slate-400,
+        body.theme-snes #ctrl-stage-wrapper .text-slate-400 {
+            color: #d6d3eb !important;
+        }
+        body.theme-snes .bg-cyan-500,
+        body.theme-snes .bg-purple-600 {
+            background-color: #4f43ae !important;
+            color: #ffffff !important;
+            border: 1px solid #382e85 !important;
+            box-shadow: none !important;
+        }
+        body.theme-snes .bg-amber-500 {
+            background-color: #8f88c7 !important;
+            color: #19162b !important;
+            border: 1px solid #59528c !important;
+        }
+        body.theme-snes .keycap-active {
+            border-color: #d8b4fe !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 0 #342e59, 0 0 18px rgba(168, 85, 247, 0.55) !important;
+        }
+        body.theme-snes input[type="range"] {
+            accent-color: #4f43ae;
+        }
+        body.theme-snes #toast {
+            background-color: #342e59 !important;
+            border-color: #9b95c9 !important;
+            color: #f4f2fa !important;
+        }
+
+        /* ========================================================= */
+        /* GOOGLE MATERIAL CLEAN THEME OVERRIDES                     */
+        /* ========================================================= */
+        body.theme-google {
+            background-color: #f8f9fa !important;
+            color: #202124 !important;
+        }
+        body.theme-google aside,
+        body.theme-google .bg-cyber-panel {
+            background-color: #ffffff !important;
+            border-color: #dadce0 !important;
+            box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12);
+        }
+        body.theme-google .bg-cyber-card,
+        body.theme-google .keycap {
+            background: #f1f3f4 !important;
+            border-color: #dadce0 !important;
+            color: #202124 !important;
+            box-shadow: 0 3px 0 #bdc1c6, 0 4px 12px rgba(60, 64, 67, 0.12);
+        }
+        body.theme-google .bg-slate-900,
+        body.theme-google .bg-slate-900\/80,
+        body.theme-google select {
+            background-color: #f1f3f4 !important;
+            border-color: #dadce0 !important;
+            color: #202124 !important;
+        }
+        body.theme-google #aim-arena-wrapper,
+        body.theme-google #key-stage-wrapper,
+        body.theme-google #ctrl-stage-wrapper {
+            background-color: #ffffff !important;
+            border-color: #dadce0 !important;
+            box-shadow: inset 0 1px 4px rgba(60, 64, 67, 0.08);
+        }
+        body.theme-google .border-slate-800,
+        body.theme-google .border-slate-800\/90,
+        body.theme-google .border-slate-800\/80,
+        body.theme-google .border-slate-700,
+        body.theme-google .border-slate-700\/70 {
+            border-color: #dadce0 !important;
+        }
+        body.theme-google .text-white {
+            color: #202124 !important;
+        }
+        body.theme-google #aim-overlay {
+            background-color: rgba(255, 255, 255, 0.88) !important;
+        }
+        body.theme-google .text-cyan-400 {
+            color: #1a73e8 !important;
+        }
+        body.theme-google .text-purple-400 {
+            color: #ea4335 !important;
+        }
+        body.theme-google .text-amber-400 {
+            color: #f29900 !important;
+        }
+        body.theme-google .text-emerald-400 {
+            color: #1e8e3e !important;
+        }
+        body.theme-google .text-slate-400,
+        body.theme-google .text-slate-500,
+        body.theme-google .text-slate-300 {
+            color: #5f6368 !important;
+        }
+        body.theme-google .bg-cyan-500 {
+            background-color: #1a73e8 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(26, 115, 232, 0.3) !important;
+        }
+        body.theme-google .bg-purple-600 {
+            background-color: #ea4335 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(234, 67, 53, 0.3) !important;
+        }
+        body.theme-google .bg-amber-500 {
+            background-color: #fbbc04 !important;
+            color: #202124 !important;
+            box-shadow: 0 2px 6px rgba(251, 188, 4, 0.35) !important;
+        }
+        body.theme-google .keycap-active {
+            border-color: #1a73e8 !important;
+            color: #1a73e8 !important;
+            box-shadow: 0 2px 0 #1a73e8, 0 0 14px rgba(26, 115, 232, 0.25) !important;
+        }
+        body.theme-google .keycap-success {
+            background: #e6f4ea !important;
+            border-color: #34a853 !important;
+            color: #137333 !important;
+            box-shadow: 0 4px 0 #34a853 !important;
+        }
+        body.theme-google input[type="range"] {
+            accent-color: #1a73e8;
+        }
+        body.theme-google #toast {
+            background-color: #202124 !important;
+            border-color: #4285f4 !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="m-0 p-0 h-screen h-[100dvh] w-full flex flex-col md:flex-row bg-cyber-bg text-slate-100 font-sans select-none overflow-hidden overflow-x-hidden">
+
+    <!-- ========================================================= -->
+    <!-- SIDEBAR NAVIGATION & CONTROLLER STATUS                    -->
+    <!-- ========================================================= -->
+    <aside class="w-full md:w-64 bg-cyber-panel border-b md:border-b-0 md:border-r border-slate-800/90 flex flex-col justify-between shrink-0 z-20 max-h-full overflow-y-auto">
+        <div>
+            <div class="px-5 pt-5 pb-4 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 md:block">
+                <div>
+                    <div class="font-mono text-lg font-extrabold tracking-wider text-cyan-400">NEXUS // REFLEX</div>
+                    <div class="text-[10px] font-bold tracking-widest text-slate-400 uppercase mt-0.5">Esports Input Trainer</div>
+                </div>
+                <div class="flex items-center gap-2 md:flex-col md:items-stretch md:mt-3">
+                    <button id="sound-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-cyber-card hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-300 flex items-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400 focus-visible:outline-offset-2 transition-colors">
+                        <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        <span id="sound-status-label">Audio: ON</span>
+                    </button>
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyber-card border border-slate-700">
+                        <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                        <select id="theme-select" aria-label="Select Theme" class="w-full bg-transparent text-xs font-mono text-slate-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-cyan-400 focus-visible:outline-offset-2 cursor-pointer">
+                            <option value="cyber">Theme: Cyber</option>
+                            <option value="steam">Theme: 2003 Steam</option>
+                            <option value="vice">Theme: GTA 6 / Vice City</option>
+                            <option value="nes">Theme: NES (1985)</option>
+                            <option value="snes">Theme: SNES</option>
+                            <option value="google">Theme: Google</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="p-3 flex md:flex-col gap-1.5">
+                <button data-tab="aim" class="nav-btn flex-1 md:flex-none flex items-center justify-center md:justify-start gap-3 px-3.5 py-2.5 rounded-xl bg-cyber-card text-white font-semibold text-sm border border-slate-700/70 cursor-pointer transition-all">
+                    <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                    <span>Aim Trainer</span>
+                </button>
+                <button data-tab="keyboard" class="nav-btn flex-1 md:flex-none flex items-center justify-center md:justify-start gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-cyber-card/60 font-medium text-sm cursor-pointer transition-all">
+                    <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg>
+                    <span>Key Presets</span>
+                </button>
+                <button data-tab="controller" class="nav-btn flex-1 md:flex-none flex items-center justify-center md:justify-start gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-cyber-card/60 font-medium text-sm cursor-pointer transition-all">
+                    <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+                    <span>Controller</span>
+                </button>
+                <button data-tab="stats" class="nav-btn flex-1 md:flex-none flex items-center justify-center md:justify-start gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-cyber-card/60 font-medium text-sm cursor-pointer transition-all">
+                    <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    <span>Telemetry</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-800/80 hidden md:block">
+            <div class="p-3 rounded-xl bg-cyber-card border border-slate-700/70">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Gamepad Status</span>
+                    <span id="gamepad-led" class="w-2 h-2 rounded-full bg-slate-600"></span>
+                </div>
+                <div id="gamepad-status-text" class="text-xs font-mono font-semibold text-slate-400 leading-snug mb-2.5">No Controller Detected</div>
+                <button id="detect-gamepad-btn" class="w-full py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 cursor-pointer transition-colors">
+                    Detect Controller
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- MAIN WORKSPACE                                            -->
+    <!-- ========================================================= -->
+    <main class="flex-1 min-w-0 min-h-0 flex flex-col p-3 md:p-5 overflow-hidden">
+
+        <!-- ===================================================== -->
+        <!-- VIEW 1: AIM TRAINER                                   -->
+        <!-- ===================================================== -->
+        <section id="view-aim" class="flex-1 min-h-0 flex flex-col gap-3">
+            <div class="p-3 rounded-2xl bg-cyber-panel border border-slate-800/90 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Goal</span>
+                        <button data-mode="count" data-val="15" class="aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">15</button>
+                        <button data-mode="count" data-val="25" class="aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer">25</button>
+                        <button data-mode="count" data-val="40" class="aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">40</button>
+                        <button data-mode="time" data-val="30" class="aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">30s</button>
+                        <button data-mode="multi" data-val="30" title="Up to 3 targets on screen at once" class="aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">Multi-3</button>
+                        <button data-mode="wave" data-val="5" title="5 waves with 7s per wave" class="aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">Wave Rush</button>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Size</span>
+                        <button data-val="small" class="aim-opt-size px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">S</button>
+                        <button data-val="medium" class="aim-opt-size px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer">M</button>
+                        <button data-val="large" class="aim-opt-size px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">L</button>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Motion</span>
+                        <button data-val="static" class="aim-opt-motion px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer">Static</button>
+                        <button data-val="strafe" class="aim-opt-motion px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">Strafe</button>
+                        <button data-val="random" class="aim-opt-motion px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">Random</button>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Reticle</span>
+                        <button data-val="cross" title="Pro Cross" class="aim-opt-crosshair px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer">+</button>
+                        <button data-val="dot" title="Precision Dot" class="aim-opt-crosshair px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">•</button>
+                        <button data-val="circle" title="Circle + Dot" class="aim-opt-crosshair px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">⊙</button>
+                        <button data-val="tactical" title="Tactical X" class="aim-opt-crosshair px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">✕</button>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Input</span>
+                        <button data-val="hybrid" class="aim-opt-input px-2.5 py-1 text-xs font-mono rounded-md bg-amber-500 text-slate-950 font-bold cursor-pointer">Mouse+Pad</button>
+                        <button data-val="stick" class="aim-opt-input px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">Stick Only</button>
+                    </div>
+                </div>
+
+                <button id="aim-start-btn" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/20 cursor-pointer transition-all">
+                    Start Drill
+                </button>
+            </div>
+
+            <!-- Live Stick Sensitivity & Deadzone Sliders -->
+            <div class="px-4 py-2 rounded-xl bg-cyber-panel border border-slate-800/80 flex flex-wrap items-center justify-between gap-4 shrink-0">
+                <div class="flex flex-wrap items-center gap-5">
+                    <label class="flex items-center gap-2.5 text-xs font-mono text-slate-300">
+                        <span class="text-amber-400 font-bold">Stick Sens:</span>
+                        <input id="slider-stick-sens" type="range" min="2" max="22" step="0.5" value="9.5" class="w-28 accent-cyan-500 cursor-pointer" />
+                        <span id="val-stick-sens" class="w-8 text-right text-amber-300 font-bold">9.5</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 text-xs font-mono text-slate-300">
+                        <span class="text-cyan-400 font-bold">Deadzone:</span>
+                        <input id="slider-stick-dz" type="range" min="0.05" max="0.45" step="0.01" value="0.18" class="w-28 accent-cyan-500 cursor-pointer" />
+                        <span id="val-stick-dz" class="w-9 text-right text-cyan-300 font-bold">0.18</span>
+                    </label>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-mono">
+                    <span id="aim-hud-progress" class="font-bold text-slate-200">Progress: 0 / 25</span>
+                    <span id="aim-hud-streak" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-400">0x STREAK</span>
+                    <span id="aim-hud-avg" class="font-bold text-cyan-400">Avg Reaction: -- ms</span>
+                    <span id="aim-hud-acc" class="font-bold text-emerald-400">Accuracy: 100.0%</span>
+                </div>
+            </div>
+
+            <!-- Aim Arena Canvas -->
+            <div id="aim-arena-wrapper" class="relative flex-1 min-h-0 w-full rounded-2xl bg-[#080c14] border border-slate-800 overflow-hidden">
+                <canvas id="aim-canvas" class="block w-full h-full cursor-none"></canvas>
+                <div id="aim-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/75 backdrop-blur-xs text-center p-6 pointer-events-none">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center mb-3">
+                        <svg class="w-6 h-6 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                    </div>
+                    <h2 class="m-0 text-lg font-bold text-white mb-1">Precision Reflex Arena</h2>
+                    <p class="m-0 text-xs text-slate-400 max-w-md">Click <span class="text-cyan-400 font-semibold">Start Drill</span> above. Click targets with your mouse or steer the reticle with your Xbox/PlayStation analog stick and fire with <span class="text-amber-400 font-mono">RT / R2 / A / Cross</span>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 2: KEYBOARD & GENRE PRESETS                      -->
+        <!-- ===================================================== -->
+        <section id="view-keyboard" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+            <div class="p-3 rounded-2xl bg-cyber-panel border border-slate-800/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-mono text-slate-400">Preset:</span>
+                        <select id="key-preset-select" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100 focus:outline-none cursor-pointer">
+                            <optgroup label="FPS Presets">
+                                <option value="FPS: Movement & Strafe">FPS: Movement & Strafe</option>
+                                <option value="FPS: Combat & Utility">FPS: Combat & Utility</option>
+                                <option value="FPS: Tactical Combos">FPS: Tactical Combos</option>
+                            </optgroup>
+                            <optgroup label="MOBA Presets">
+                                <option value="MOBA: Core Abilities">MOBA: Core Abilities</option>
+                                <option value="MOBA: Spells & Camera">MOBA: Spells & Camera</option>
+                                <option value="MOBA: Items & Self-Cast">MOBA: Items & Self-Cast</option>
+                            </optgroup>
+                            <optgroup label="RTS Presets">
+                                <option value="RTS: Control Groups">RTS: Control Groups</option>
+                                <option value="RTS: Army & Micro">RTS: Army & Micro</option>
+                                <option value="RTS: Macro & Hotkeys">RTS: Macro & Hotkeys</option>
+                            </optgroup>
+                            <optgroup label="General">
+                                <option value="General: Mixed Pro">General: Mixed Pro</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Prompts</span>
+                        <button data-val="15" class="key-opt-count px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">15</button>
+                        <button data-val="25" class="key-opt-count px-2.5 py-1 text-xs font-mono rounded-md bg-purple-600 text-white font-bold cursor-pointer">25</button>
+                        <button data-val="40" class="key-opt-count px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">40</button>
+                    </div>
+                </div>
+
+                <button id="key-start-btn" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-purple-500/20 cursor-pointer transition-all">
+                    Start Drill
+                </button>
+            </div>
+
+            <div class="px-4 py-2.5 rounded-xl bg-cyber-card border border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <span id="key-hud-progress" class="font-mono text-xs font-bold text-slate-200">Progress: 0 / 25</span>
+                <span id="key-hud-streak" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-400">0x STREAK</span>
+                <span id="key-hud-avg" class="font-mono text-xs font-bold text-purple-400">Avg Reaction: -- ms</span>
+                <span id="key-hud-acc" class="font-mono text-xs font-bold text-emerald-400">Accuracy: 100.0%</span>
+            </div>
+
+            <div id="key-stage-wrapper" class="relative flex-1 min-h-0 rounded-2xl bg-[#080c14] border border-slate-800 flex flex-col items-center justify-center p-6 overflow-hidden">
+                <div id="key-pool-pills" class="flex flex-wrap justify-center gap-1.5 mb-6 max-w-xl"></div>
+                <div id="key-stage-subtitle" class="font-mono text-xs font-bold tracking-widest text-slate-400 uppercase mb-6">PRESS START DRILL TO BEGIN</div>
+
+                <div id="key-fx-anchor" class="relative flex items-center justify-center">
+                    <div id="keycaps-container" class="flex items-center justify-center gap-3">
+                        <div class="keycap px-10 py-6 rounded-2xl font-mono text-4xl sm:text-5xl font-bold text-slate-200 tracking-wider">READY</div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex items-center gap-2 text-xs font-mono">
+                    <span class="text-slate-500">Modifiers:</span>
+                    <span id="mod-ind-ctrl" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-500">CTRL</span>
+                    <span id="mod-ind-shift" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-500">SHIFT</span>
+                    <span id="mod-ind-alt" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-500">ALT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 3: CONTROLLER REFLEX DRILL                       -->
+        <!-- ===================================================== -->
+        <section id="view-controller" class="hidden flex-1 min-h-0 flex flex-col gap-3">
+            <div class="p-3 rounded-2xl bg-cyber-panel border border-slate-800/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <span class="text-[11px] font-mono text-slate-400 px-1.5">Prompts</span>
+                        <button data-val="15" class="ctrl-opt-count px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">15</button>
+                        <button data-val="25" class="ctrl-opt-count px-2.5 py-1 text-xs font-mono rounded-md bg-amber-500 text-slate-950 font-bold cursor-pointer">25</button>
+                        <button data-val="40" class="ctrl-opt-count px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer">40</button>
+                    </div>
+                    <span id="ctrl-stage-device" class="text-xs font-mono text-slate-400">No Controller Detected</span>
+                </div>
+
+                <button id="ctrl-start-btn" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 cursor-pointer transition-all">
+                    Start Drill
+                </button>
+            </div>
+
+            <div class="px-4 py-2.5 rounded-xl bg-cyber-card border border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <span id="ctrl-hud-progress" class="font-mono text-xs font-bold text-slate-200">Progress: 0 / 25</span>
+                <span id="ctrl-hud-streak" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-400">0x STREAK</span>
+                <span id="ctrl-hud-avg" class="font-mono text-xs font-bold text-amber-400">Avg Reaction: -- ms</span>
+                <span id="ctrl-hud-acc" class="font-mono text-xs font-bold text-emerald-400">Accuracy: 100.0%</span>
+            </div>
+
+            <div id="ctrl-stage-wrapper" class="relative flex-1 min-h-0 rounded-2xl bg-[#080c14] border border-slate-800 flex flex-col items-center justify-center p-6 overflow-hidden">
+                <div class="font-mono text-xs font-bold tracking-widest text-slate-400 uppercase mb-6">PRESS THE MATCHING XBOX OR PLAYSTATION INPUT</div>
+                <div id="ctrl-fx-anchor" class="relative flex items-center justify-center">
+                    <div id="ctrl-prompt-card" class="keycap px-10 py-6 rounded-2xl font-mono text-3xl sm:text-5xl font-bold text-slate-100 tracking-wider">READY</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 4: TELEMETRY & PERFORMANCE REPORT                -->
+        <!-- ===================================================== -->
+        <section id="view-stats" class="hidden flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto pr-1">
+            <div class="p-3 rounded-2xl bg-cyber-panel border border-slate-800/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div>
+                    <h2 class="m-0 text-sm font-bold text-white uppercase tracking-wider">Telemetry & Performance Report</h2>
+                    <p class="m-0 text-xs text-slate-400">Click any session row below to inspect its split curve</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="export-csv-btn" class="px-3 py-1.5 rounded-xl bg-cyber-card hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 cursor-pointer transition-colors">Export CSV</button>
+                    <button id="export-json-btn" class="px-3 py-1.5 rounded-xl bg-cyber-card hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 cursor-pointer transition-colors">Export JSON</button>
+                    <button id="clear-stats-btn" class="px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/60 text-xs font-mono text-rose-300 cursor-pointer transition-colors">Clear</button>
+                </div>
+            </div>
+
+            <div id="stats-empty" class="flex-1 rounded-2xl bg-cyber-panel border border-slate-800 flex flex-col items-center justify-center p-8 text-center">
+                <svg class="w-10 h-10 text-slate-600 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                <p class="m-0 text-sm font-semibold text-slate-300">No training sessions recorded yet</p>
+                <p class="m-0 text-xs text-slate-500 mt-1">Complete an Aim, Key Preset, or Controller drill to generate your telemetry report.</p>
+            </div>
+
+            <div id="stats-content" class="hidden flex flex-col gap-3">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="p-4 rounded-2xl bg-cyber-panel border border-slate-800">
+                        <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Avg Reaction</div>
+                        <div id="kpi-avg" class="font-mono text-2xl font-extrabold text-cyan-400 mt-1">-- ms</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cyber-panel border border-slate-800">
+                        <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Fastest Split</div>
+                        <div id="kpi-best" class="font-mono text-2xl font-extrabold text-emerald-400 mt-1">-- ms</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cyber-panel border border-slate-800">
+                        <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Accuracy</div>
+                        <div id="kpi-acc" class="font-mono text-2xl font-extrabold text-purple-400 mt-1">--%</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cyber-panel border border-slate-800">
+                        <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Consistency (Std Dev)</div>
+                        <div id="kpi-std" class="font-mono text-2xl font-extrabold text-amber-400 mt-1">±-- ms</div>
+                    </div>
+                </div>
+
+                <div id="bottleneck-banner" class="px-4 py-2.5 rounded-xl bg-cyber-card border border-slate-800 font-mono text-xs"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-cyber-panel border border-slate-800 h-60 flex flex-col">
+                        <div class="text-xs font-bold text-slate-300 mb-2">Session Reaction Split Curve (ms)</div>
+                        <div class="relative flex-1 min-h-0">
+                            <canvas id="chart-splits"></canvas>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cyber-panel border border-slate-800 h-60 flex flex-col">
+                        <div class="text-xs font-bold text-slate-300 mb-2">Historical Session Progression (Last 15)</div>
+                        <div class="relative flex-1 min-h-0">
+                            <canvas id="chart-history"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-cyber-panel border border-slate-800 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-left font-mono text-xs">
+                            <thead class="bg-slate-900/80 text-slate-400 border-b border-slate-800">
+                                <tr>
+                                    <th class="px-4 py-2.5">Time</th>
+                                    <th class="px-4 py-2.5">Mode</th>
+                                    <th class="px-4 py-2.5">Config</th>
+                                    <th class="px-4 py-2.5">Avg</th>
+                                    <th class="px-4 py-2.5">Best</th>
+                                    <th class="px-4 py-2.5">Acc</th>
+                                    <th class="px-4 py-2.5">APM</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody" class="divide-y divide-slate-800/70"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/50 text-xs font-mono text-cyan-300 shadow-2xl translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"></div>
+
+    <script>
+        // =========================================================================
+        // 1. WEB AUDIO SYNTHESIZER & DOM PARTICLE EFFECTS
+        // =========================================================================
+        const SoundFX = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playHit(streak = 1) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                const pitchBoost = Math.min(streak * 22, 420);
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520 + pitchBoost, now);
+                osc.frequency.exponentialRampToValueAtTime(980 + pitchBoost, now + 0.08);
+
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            },
+            playMiss() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(165, now);
+                osc.frequency.exponentialRampToValueAtTime(68, now + 0.16);
+
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.19);
+            },
+            playComplete() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const now = this.ctx.currentTime + i * 0.07;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                });
+            }
+        };
+
+        function spawnDomJuicyBurst(anchorEl, stageEl, isSuccess, labelText) {
+            if (!anchorEl) return;
+
+            if (stageEl) {
+                stageEl.style.boxShadow = isSuccess
+                    ? 'inset 0 0 42px rgba(16, 185, 129, 0.28)'
+                    : 'inset 0 0 42px rgba(244, 63, 94, 0.34)';
+                clearTimeout(stageEl._haloTimer);
+                stageEl._haloTimer = setTimeout(() => {
+                    stageEl.style.boxShadow = '';
+                }, 220);
+            }
+
+            const callout = document.createElement('div');
+            callout.textContent = labelText;
+            callout.className = `pointer-events-none absolute left-1/2 -top-8 -translate-x-1/2 font-mono text-sm font-extrabold tracking-wide transition-all duration-500 ${
+                isSuccess ? 'text-emerald-300' : 'text-rose-400'
+            }`;
+            anchorEl.appendChild(callout);
+            requestAnimationFrame(() => {
+                callout.style.transform = 'translate(-50%, -26px)';
+                callout.style.opacity = '0';
+            });
+            setTimeout(() => callout.remove(), 520);
+
+            if (isSuccess) {
+                const ring = document.createElement('div');
+                ring.className = 'pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border-2 border-emerald-400/80 transition-all duration-500';
+                anchorEl.appendChild(ring);
+                requestAnimationFrame(() => {
+                    ring.style.transform = 'translate(-50%, -50%) scale(2.4)';
+                    ring.style.opacity = '0';
+                });
+                setTimeout(() => ring.remove(), 520);
+
+                for (let i = 0; i < 14; i++) {
+                    const spark = document.createElement('div');
+                    const angle = (Math.PI * 2 * i) / 14;
+                    const dist = 65 + Math.random() * 55;
+                    const tx = Math.cos(angle) * dist;
+                    const ty = Math.sin(angle) * dist;
+                    spark.className = 'pointer-events-none absolute left-1/2 top-1/2 w-2 h-2 rounded-full bg-emerald-400 transition-all duration-500';
+                    anchorEl.appendChild(spark);
+                    setTimeout(() => {
+                        spark.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0.2)`;
+                        spark.style.opacity = '0';
+                    }, 16);
+                    setTimeout(() => spark.remove(), 500);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 2. GAMEPAD API MANAGER (XBOX & PLAYSTATION AUTO-DETECTION & POLLING)
+        // =========================================================================
+        const gamepadState = {
+            connectedName: 'No Controller Detected',
+            prevButtons: new Set(),
+            prevTrigger: false
+        };
+
+        function applyRadialDeadzone(x, y, dz) {
+            const mag = Math.hypot(x, y);
+            if (mag <= dz) return { x: 0, y: 0 };
+            const scaled = Math.min(1.0, (mag - dz) / Math.max(1e-6, 1.0 - dz));
+            return { x: (x / mag) * scaled, y: (y / mag) * scaled };
+        }
+
+        function scanGamepads(notify = false) {
+            const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+            let activePad = null;
+            for (const p of pads) {
+                if (p && p.connected) {
+                    activePad = p;
+                    break;
+                }
+            }
+
+            const statusEl = document.getElementById('gamepad-status-text');
+            const stageEl = document.getElementById('ctrl-stage-device');
+            const ledEl = document.getElementById('gamepad-led');
+
+            if (activePad) {
+                const raw = activePad.id || 'Gamepad';
+                const isPS = /sony|dualshock|dualsense|054c|wireless controller/i.test(raw);
+                gamepadState.connectedName = isPS ? `PlayStation (${raw.slice(0, 22)})` : `Xbox / Pad (${raw.slice(0, 22)})`;
+                if (statusEl) {
+                    statusEl.textContent = gamepadState.connectedName;
+                    statusEl.className = 'text-xs font-mono font-semibold text-emerald-400 leading-snug mb-2.5';
+                }
+                if (ledEl) ledEl.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]';
+                if (stageEl) stageEl.textContent = gamepadState.connectedName;
+                if (notify) showToast(`Connected: ${gamepadState.connectedName}`);
+            } else {
+                gamepadState.connectedName = 'No Controller Detected';
+                if (statusEl) {
+                    statusEl.textContent = gamepadState.connectedName;
+                    statusEl.className = 'text-xs font-mono font-semibold text-slate-400 leading-snug mb-2.5';
+                }
+                if (ledEl) ledEl.className = 'w-2 h-2 rounded-full bg-slate-600';
+                if (stageEl) stageEl.textContent = gamepadState.connectedName;
+                if (notify) showToast('No controller detected — press any button on your gamepad and retry.');
+            }
+            return activePad;
+        }
+
+        function pollGamepadInput(deadzone = 0.18) {
+            const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+            let pad = null;
+            for (const p of pads) {
+                if (p && p.connected) {
+                    pad = p;
+                    break;
+                }
+            }
+            if (!pad) {
+                return { pad: null, newlyPressed: [], triggerFire: false, stick: { x: 0, y: 0 } };
+            }
+
+            const btnMap = {
+                0: 'A / Cross',
+                1: 'B / Circle',
+                2: 'X / Square',
+                3: 'Y / Triangle',
+                4: 'LB / L1',
+                5: 'RB / R1',
+                12: 'DPad-Up',
+                13: 'DPad-Down',
+                14: 'DPad-Left',
+                15: 'DPad-Right'
+            };
+
+            const currentPressed = new Set();
+            const newlyPressed = [];
+            for (const [idxStr, label] of Object.entries(btnMap)) {
+                const idx = Number(idxStr);
+                const btn = pad.buttons[idx];
+                if (btn && btn.pressed) {
+                    currentPressed.add(label);
+                    if (!gamepadState.prevButtons.has(label)) {
+                        newlyPressed.push(label);
+                    }
+                }
+            }
+            gamepadState.prevButtons = currentPressed;
+
+            const rtBtn = pad.buttons[7];
+            const triggerDown = Boolean(rtBtn && (rtBtn.pressed || rtBtn.value > 0.35));
+            const triggerFire = triggerDown && !gamepadState.prevTrigger;
+            gamepadState.prevTrigger = triggerDown;
+
+            let stick = { x: 0, y: 0 };
+            if (pad.axes && pad.axes.length >= 4) {
+                stick = applyRadialDeadzone(pad.axes[2], pad.axes[3], deadzone);
+            }
+            if (stick.x === 0 && stick.y === 0 && pad.axes && pad.axes.length >= 2) {
+                stick = applyRadialDeadzone(pad.axes[0], pad.axes[1], deadzone);
+            }
+
+            return { pad, newlyPressed, triggerFire, stick };
+        }
+
+        window.addEventListener('gamepadconnected', () => scanGamepads(true));
+        window.addEventListener('gamepaddisconnected', () => scanGamepads(false));
+
+        // =========================================================================
+        // 3. PERSISTENT TELEMETRY, THEME & NAVIGATION
+        // =========================================================================
+        const STORAGE_KEY = 'nexus_reflex_sessions_v2';
+        const THEME_STORAGE_KEY = 'nexus_reflex_theme';
+        let activeTab = 'aim';
+        let currentTheme = 'cyber';
+        let sessionHistory = [];
+        let splitsChartInstance = null;
+        let historyChartInstance = null;
+
+        try {
+            currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'cyber';
+        } catch (err) {
+            currentTheme = 'cyber';
+        }
+
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            sessionHistory = raw ? JSON.parse(raw) : [];
+        } catch (err) {
+            sessionHistory = [];
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function applyTheme(theme) {
+            const validThemes = ['cyber', 'steam', 'vice', 'nes', 'snes', 'google'];
+            currentTheme = validThemes.includes(theme) ? theme : 'cyber';
+            document.body.classList.remove('theme-steam', 'theme-vice', 'theme-nes', 'theme-snes', 'theme-google');
+            if (currentTheme !== 'cyber') {
+                document.body.classList.add(`theme-${currentTheme}`);
+            }
+
+            const selectEl = document.getElementById('theme-select');
+            if (selectEl && selectEl.value !== currentTheme) {
+                selectEl.value = currentTheme;
+            }
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+            } catch (err) {
+                // Ignore storage quota issues
+            }
+            if (activeTab === 'stats' && sessionHistory.length > 0) {
+                renderStatsDashboard();
+            }
+        }
+
+        function getThemePalette() {
+            const palettes = {
+                cyber: {
+                    bg: '#080c14',
+                    grid: 'rgba(30, 41, 59, 0.35)',
+                    target: '#06b6d4',
+                    targetCenter: '#0b0f19',
+                    targetStroke: '#ffffff',
+                    hit: '#22d3ee',
+                    fastHit: '#f59e0b',
+                    mouseCh: '#22d3ee',
+                    stickCh: '#f59e0b',
+                    chartLine: '#06b6d4',
+                    chartFill: 'rgba(6, 182, 212, 0.15)',
+                    chartBar: '#8b5cf6',
+                    chartTick: '#94a3b8'
+                },
+                steam: {
+                    bg: '#282e22',
+                    grid: 'rgba(104, 115, 97, 0.28)',
+                    target: '#c4b550',
+                    targetCenter: '#282e22',
+                    targetStroke: '#ffffff',
+                    hit: '#c4b550',
+                    fastHit: '#95b865',
+                    mouseCh: '#95b865',
+                    stickCh: '#c4b550',
+                    chartLine: '#c4b550',
+                    chartFill: 'rgba(196, 181, 80, 0.2)',
+                    chartBar: '#968831',
+                    chartTick: '#a0aa95'
+                },
+                vice: {
+                    bg: '#130626',
+                    grid: 'rgba(255, 113, 206, 0.16)',
+                    target: '#ff71ce',
+                    targetCenter: '#130626',
+                    targetStroke: '#ffffff',
+                    hit: '#01cdfe',
+                    fastHit: '#05ffa1',
+                    mouseCh: '#01cdfe',
+                    stickCh: '#ffb86c',
+                    chartLine: '#ff71ce',
+                    chartFill: 'rgba(255, 113, 206, 0.2)',
+                    chartBar: '#01cdfe',
+                    chartTick: '#d8b4fe'
+                },
+                nes: {
+                    bg: '#111111',
+                    grid: 'rgba(120, 120, 120, 0.25)',
+                    target: '#d82800',
+                    targetCenter: '#111111',
+                    targetStroke: '#f8f8f8',
+                    hit: '#fc9838',
+                    fastHit: '#00a800',
+                    mouseCh: '#f8f8f8',
+                    stickCh: '#fc9838',
+                    chartLine: '#d82800',
+                    chartFill: 'rgba(216, 40, 0, 0.2)',
+                    chartBar: '#3cbcfc',
+                    chartTick: '#424242'
+                },
+                snes: {
+                    bg: '#211e33',
+                    grid: 'rgba(155, 149, 201, 0.2)',
+                    target: '#8b7fe8',
+                    targetCenter: '#211e33',
+                    targetStroke: '#f8f7fc',
+                    hit: '#c4b5fd',
+                    fastHit: '#34d399',
+                    mouseCh: '#d8b4fe',
+                    stickCh: '#f59e0b',
+                    chartLine: '#4f43ae',
+                    chartFill: 'rgba(79, 67, 174, 0.2)',
+                    chartBar: '#8b7fe8',
+                    chartTick: '#4b4763'
+                },
+                google: {
+                    bg: '#ffffff',
+                    grid: 'rgba(218, 220, 224, 0.7)',
+                    target: '#ea4335',
+                    targetCenter: '#ffffff',
+                    targetStroke: '#202124',
+                    hit: '#4285f4',
+                    fastHit: '#34a853',
+                    mouseCh: '#4285f4',
+                    stickCh: '#fbbc04',
+                    chartLine: '#4285f4',
+                    chartFill: 'rgba(66, 133, 244, 0.16)',
+                    chartBar: '#34a853',
+                    chartTick: '#5f6368'
+                }
+            };
+            return palettes[currentTheme] || palettes.cyber;
+        }
+
+        function updateStreakBadge(el, streak) {
+            if (!el) return;
+            if (streak >= 10) {
+                el.textContent = `⚡ ${streak}x GODLIKE`;
+                el.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 transition-all';
+            } else if (streak >= 5) {
+                el.textContent = `🔥 ${streak}x ON FIRE`;
+                el.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 transition-all';
+            } else if (streak >= 2) {
+                el.textContent = `${streak}x STREAK`;
+                el.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/60 text-cyan-300 transition-all';
+            } else {
+                el.textContent = `${streak}x STREAK`;
+                el.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-400 transition-all';
+            }
+        }
+
+        function saveSessionRecord(mode, configSummary, splits, labels, hits, misses) {
+            if (!splits || splits.length === 0) return;
+            const totalAttempts = hits + misses;
+            const accuracy = totalAttempts > 0 ? Number(((hits / totalAttempts) * 100).toFixed(1)) : 100.0;
+            const sum = splits.reduce((acc, v) => acc + v, 0);
+            const avgMs = Number((sum / splits.length).toFixed(1));
+            const bestMs = Number(Math.min(...splits).toFixed(1));
+            const variance = splits.reduce((acc, v) => acc + Math.pow(v - avgMs, 2), 0) / splits.length;
+            const stdMs = Number(Math.sqrt(variance).toFixed(1));
+            const totalSec = sum / 1000;
+            const apm = totalSec > 0 ? Number(((hits / totalSec) * 60).toFixed(1)) : 0;
+
+            const record = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                mode,
+                config: configSummary,
+                avgMs,
+                bestMs,
+                stdMs,
+                accuracy,
+                apm,
+                hits,
+                misses,
+                splits: splits.map(s => Number(s.toFixed(1))),
+                labels
+            };
+
+            sessionHistory.push(record);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionHistory));
+            } catch (err) {
+                // Ignore storage quota issues
+            }
+            SoundFX.playComplete();
+            showToast(`Session saved! Avg: ${avgMs} ms | Acc: ${accuracy}%`);
+        }
+
+        function switchTab(tabName) {
+            stopAllActiveDrills();
+            activeTab = tabName;
+
+            ['aim', 'keyboard', 'controller', 'stats'].forEach(t => {
+                const sec = document.getElementById(`view-${t}`);
+                if (sec) sec.classList.toggle('hidden', t !== tabName);
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isSelected = btn.dataset.tab === tabName;
+                btn.className = isSelected
+                    ? 'nav-btn flex-1 md:flex-none flex items-center justify-center md:justify-start gap-3 px-3.5 py-2.5 rounded-xl bg-cyber-card text-white font-semibold text-sm border border-slate-700/70 cursor-pointer transition-all'
+                    : 'nav-btn flex-1 md:flex-none flex items-center justify-center md:justify-start gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-cyber-card/60 font-medium text-sm cursor-pointer transition-all';
+            });
+
+            if (tabName === 'aim') {
+                resizeAimCanvas();
+            } else if (tabName === 'stats') {
+                renderStatsDashboard();
+            }
+        }
+
+        // =========================================================================
+        // 4. AIM TRAINER ENGINE (MOUSE + STICK + RANDOM MOTION + CROSSHAIRS)
+        // =========================================================================
+        const aimConfig = {
+            mode: 'count',
+            goal: 25,
+            size: 'medium',
+            motion: 'static',
+            input: 'hybrid',
+            crosshair: 'cross',
+            stickSens: 9.5,
+            deadzone: 0.18
+        };
+
+        const aimState = {
+            active: false,
+            rafId: null,
+            hits: 0,
+            misses: 0,
+            streak: 0,
+            splits: [],
+            labels: [],
+            startTime: 0,
+            targets: [],
+            targetRadius: 24,
+            waveNum: 1,
+            waveTotal: 5,
+            waveDurationSec: 7.0,
+            waveStartTime: 0,
+            reticlePos: { x: 300, y: 200 },
+            mousePos: { x: 300, y: 200 },
+            mouseInside: false,
+            shakeTime: 0,
+            particles: [],
+            shockwaves: [],
+            callouts: []
+        };
+
+        function resizeAimCanvas() {
+            const wrapper = document.getElementById('aim-arena-wrapper');
+            const canvas = document.getElementById('aim-canvas');
+            if (!wrapper || !canvas) return;
+            const rect = wrapper.getBoundingClientRect();
+            const newW = Math.max(200, Math.floor(rect.width));
+            const newH = Math.max(160, Math.floor(rect.height));
+            canvas.width = newW;
+            canvas.height = newH;
+
+            // Clamp all active targets & stick reticle inside resized bounds
+            const r = aimState.targetRadius;
+            aimState.targets.forEach(t => {
+                t.x = Math.max(r + 12, Math.min(newW - r - 12, t.x));
+                t.y = Math.max(r + 12, Math.min(newH - r - 12, t.y));
+            });
+            aimState.reticlePos.x = Math.max(12, Math.min(newW - 12, aimState.reticlePos.x));
+            aimState.reticlePos.y = Math.max(12, Math.min(newH - 12, aimState.reticlePos.y));
+        }
+
+        function createSingleAimTarget(now) {
+            const canvas = document.getElementById('aim-canvas');
+            const r = aimState.targetRadius;
+            const margin = Math.min(r + 24, Math.floor(Math.min(canvas.width, canvas.height) * 0.25));
+            const w = Math.max(canvas.width, margin * 2 + 20);
+            const h = Math.max(canvas.height, margin * 2 + 20);
+
+            let pos = {
+                x: margin + Math.random() * (w - margin * 2),
+                y: margin + Math.random() * (h - margin * 2)
+            };
+
+            // Avoid overlapping existing targets when multiple are on screen
+            for (let attempt = 0; attempt < 15; attempt++) {
+                const candidate = {
+                    x: margin + Math.random() * (w - margin * 2),
+                    y: margin + Math.random() * (h - margin * 2)
+                };
+                const tooClose = aimState.targets.some(t => Math.hypot(t.x - candidate.x, t.y - candidate.y) < r * 2.6);
+                if (!tooClose) {
+                    pos = candidate;
+                    break;
+                }
+            }
+
+            const angle = Math.random() * Math.PI * 2;
+            const speed = aimConfig.motion === 'random' ? 3.2 + Math.random() * 2.4 : 3.6;
+            return {
+                x: pos.x,
+                y: pos.y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                nextDirChange: now + 260 + Math.random() * 740,
+                spawnTime: now
+            };
+        }
+
+        function spawnWaveTargets(now) {
+            aimState.targets = [];
+            const targetsInWave = Math.min(6, 3 + Math.floor((aimState.waveNum - 1) / 2));
+            for (let i = 0; i < targetsInWave; i++) {
+                aimState.targets.push(createSingleAimTarget(now));
+            }
+            aimState.waveStartTime = now;
+        }
+
+        function replenishAimTargets(now) {
+            if (aimConfig.mode === 'multi') {
+                const maxConcurrent = 3;
+                const remainingGoal = aimConfig.goal - aimState.hits;
+                const needed = Math.min(maxConcurrent, remainingGoal) - aimState.targets.length;
+                for (let i = 0; i < needed; i++) {
+                    aimState.targets.push(createSingleAimTarget(now));
+                }
+            } else if (aimConfig.mode === 'wave') {
+                if (aimState.targets.length === 0) {
+                    if (aimState.waveNum >= aimState.waveTotal) {
+                        stopAimDrill(true);
+                        return;
+                    }
+                    aimState.waveNum++;
+                    SoundFX.playComplete();
+                    spawnWaveTargets(now);
+                }
+            } else {
+                while (aimState.targets.length < 1) {
+                    aimState.targets.push(createSingleAimTarget(now));
+                }
+            }
+        }
+
+        function startAimDrill() {
+            resizeAimCanvas();
+            scanGamepads(false);
+            const canvas = document.getElementById('aim-canvas');
+            const now = performance.now();
+
+            aimState.active = true;
+            aimState.hits = 0;
+            aimState.misses = 0;
+            aimState.streak = 0;
+            aimState.splits = [];
+            aimState.labels = [];
+            aimState.targets = [];
+            aimState.particles = [];
+            aimState.shockwaves = [];
+            aimState.callouts = [];
+            aimState.shakeTime = 0;
+            aimState.waveNum = 1;
+            aimState.waveTotal = aimConfig.mode === 'wave' ? aimConfig.goal : 5;
+            aimState.waveDurationSec = 7.0;
+            aimState.targetRadius = { small: 15, medium: 24, large: 35 }[aimConfig.size];
+            aimState.reticlePos = { x: canvas.width / 2, y: canvas.height / 2 };
+            aimState.startTime = now;
+
+            document.getElementById('aim-overlay').classList.add('hidden');
+            const btn = document.getElementById('aim-start-btn');
+            btn.textContent = 'Abort Drill';
+            btn.className = 'px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-all';
+
+            if (aimConfig.mode === 'wave') {
+                spawnWaveTargets(now);
+            } else {
+                replenishAimTargets(now);
+            }
+
+            updateAimHUD();
+            aimState.rafId = requestAnimationFrame(aimFrameLoop);
+        }
+
+        function stopAimDrill(completed = false) {
+            aimState.active = false;
+            if (aimState.rafId) {
+                cancelAnimationFrame(aimState.rafId);
+                aimState.rafId = null;
+            }
+            document.getElementById('aim-overlay').classList.remove('hidden');
+            const btn = document.getElementById('aim-start-btn');
+            btn.textContent = 'Start Drill';
+            btn.className = 'px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/20 cursor-pointer transition-all';
+
+            if (completed) {
+                const modeLabel = aimConfig.mode === 'time'
+                    ? `${aimConfig.goal}s`
+                    : aimConfig.mode === 'multi'
+                        ? `Multi-3 (${aimConfig.goal}t)`
+                        : aimConfig.mode === 'wave'
+                            ? `Wave Rush (${aimState.waveTotal}w @ ${aimState.waveDurationSec}s)`
+                            : `${aimConfig.goal}t`;
+                const cfg = `${modeLabel} | ${aimConfig.size} | ${aimConfig.motion} | ${aimConfig.crosshair}`;
+                saveSessionRecord('Aim Trainer', cfg, aimState.splits, aimState.labels, aimState.hits, aimState.misses);
+                switchTab('stats');
+            }
+        }
+
+        function attemptAimShot(x, y) {
+            if (!aimState.active) return;
+
+            // Find closest hit target among all active targets on screen
+            let hitIndex = -1;
+            let bestDist = Infinity;
+            aimState.targets.forEach((t, idx) => {
+                const dist = Math.hypot(x - t.x, y - t.y);
+                if (dist <= aimState.targetRadius + 4 && dist < bestDist) {
+                    bestDist = dist;
+                    hitIndex = idx;
+                }
+            });
+
+            if (hitIndex !== -1) {
+                const now = performance.now();
+                const hitTarget = aimState.targets.splice(hitIndex, 1)[0];
+                const rt = now - hitTarget.spawnTime;
+                aimState.splits.push(rt);
+                aimState.labels.push(aimConfig.mode === 'wave' ? `W${aimState.waveNum}-T${aimState.hits + 1}` : `T${aimState.hits + 1}`);
+                aimState.hits++;
+                aimState.streak++;
+                SoundFX.playHit(aimState.streak);
+
+                // Shockwave + radial particle shatter
+                const pal = getThemePalette();
+                const hitColor = rt < 210 ? pal.fastHit : pal.hit;
+                aimState.shockwaves.push({
+                    x: hitTarget.x,
+                    y: hitTarget.y,
+                    radius: aimState.targetRadius * 0.6,
+                    alpha: 1.0,
+                    color: hitColor
+                });
+
+                for (let i = 0; i < 20; i++) {
+                    const ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.3;
+                    const spd = 2.2 + Math.random() * 5.2;
+                    aimState.particles.push({
+                        x: hitTarget.x,
+                        y: hitTarget.y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        size: 2.5 + Math.random() * 2.5,
+                        alpha: 1.0,
+                        color: hitColor
+                    });
+                }
+
+                aimState.callouts.push({
+                    x: hitTarget.x,
+                    y: hitTarget.y - aimState.targetRadius - 8,
+                    text: rt < 210 ? `⚡ ${Math.round(rt)}ms!` : `+${Math.round(rt)}ms`,
+                    alpha: 1.0,
+                    color: rt < 210 ? '#fcd34d' : '#6ee7b7'
+                });
+
+                updateAimHUD();
+
+                if ((aimConfig.mode === 'count' || aimConfig.mode === 'multi') && aimState.hits >= aimConfig.goal) {
+                    stopAimDrill(true);
+                    return;
+                }
+                replenishAimTargets(now);
+            } else {
+                aimState.misses++;
+                aimState.streak = 0;
+                aimState.shakeTime = 140;
+                SoundFX.playMiss();
+
+                aimState.shockwaves.push({
+                    x,
+                    y,
+                    radius: 4,
+                    alpha: 0.9,
+                    color: '#f43f5e',
+                    isMiss: true
+                });
+                aimState.callouts.push({
+                    x,
+                    y: y - 12,
+                    text: 'MISS',
+                    alpha: 1.0,
+                    color: '#fb7185'
+                });
+                updateAimHUD();
+            }
+        }
+
+        function aimFrameLoop(now) {
+            if (!aimState.active) return;
+
+            if (aimConfig.mode === 'time') {
+                const elapsedSec = (now - aimState.startTime) / 1000;
+                if (elapsedSec >= aimConfig.goal) {
+                    stopAimDrill(true);
+                    return;
+                }
+                updateAimHUD();
+            } else if (aimConfig.mode === 'wave') {
+                const waveElapsed = (now - aimState.waveStartTime) / 1000;
+                if (waveElapsed >= aimState.waveDurationSec) {
+                    // Count any unhit targets in the expired wave as misses
+                    const expiredCount = aimState.targets.length;
+                    if (expiredCount > 0) {
+                        aimState.misses += expiredCount;
+                        aimState.streak = 0;
+                        SoundFX.playMiss();
+                        aimState.targets.forEach(t => {
+                            aimState.callouts.push({
+                                x: t.x,
+                                y: t.y - 10,
+                                text: 'EXPIRED',
+                                alpha: 1.0,
+                                color: '#fb7185'
+                            });
+                        });
+                    }
+                    if (aimState.waveNum >= aimState.waveTotal) {
+                        stopAimDrill(true);
+                        return;
+                    }
+                    aimState.waveNum++;
+                    spawnWaveTargets(now);
+                }
+                updateAimHUD();
+            }
+
+            const canvas = document.getElementById('aim-canvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const r = aimState.targetRadius;
+
+            // Update target velocity for Strafe or Random motion across all active targets
+            if (aimConfig.motion === 'strafe' || aimConfig.motion === 'random') {
+                aimState.targets.forEach(t => {
+                    if (aimConfig.motion === 'random' && now >= t.nextDirChange) {
+                        const ang = Math.random() * Math.PI * 2;
+                        const spd = 2.8 + Math.random() * 2.8;
+                        t.vx = Math.cos(ang) * spd;
+                        t.vy = Math.sin(ang) * spd;
+                        t.nextDirChange = now + 260 + Math.random() * 740;
+                    }
+
+                    t.x += t.vx;
+                    t.y += t.vy;
+
+                    if (t.x - r <= 12) {
+                        t.x = r + 12;
+                        t.vx = Math.abs(t.vx);
+                    } else if (t.x + r >= w - 12) {
+                        t.x = w - r - 12;
+                        t.vx = -Math.abs(t.vx);
+                    }
+
+                    if (t.y - r <= 12) {
+                        t.y = r + 12;
+                        t.vy = Math.abs(t.vy);
+                    } else if (t.y + r >= h - 12) {
+                        t.y = h - r - 12;
+                        t.vy = -Math.abs(t.vy);
+                    }
+                });
+            }
+
+            // Poll Xbox / PlayStation stick & trigger
+            const { pad, newlyPressed, triggerFire, stick } = pollGamepadInput(aimConfig.deadzone);
+            if (Math.abs(stick.x) > 0 || Math.abs(stick.y) > 0) {
+                aimState.reticlePos.x = Math.max(12, Math.min(w - 12, aimState.reticlePos.x + stick.x * aimConfig.stickSens));
+                aimState.reticlePos.y = Math.max(12, Math.min(h - 12, aimState.reticlePos.y + stick.y * aimConfig.stickSens));
+            }
+            if (triggerFire || newlyPressed.includes('A / Cross') || newlyPressed.includes('RB / R1')) {
+                attemptAimShot(aimState.reticlePos.x, aimState.reticlePos.y);
+                if (!aimState.active) return;
+            }
+
+            const pal = getThemePalette();
+            ctx.fillStyle = pal.bg;
+            ctx.fillRect(-10, -10, w + 20, h + 20);
+
+            // Subtle arena grid
+            ctx.strokeStyle = pal.grid;
+            ctx.lineWidth = 1;
+            for (let gx = 48; gx < w; gx += 48) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, h);
+                ctx.stroke();
+            }
+            for (let gy = 48; gy < h; gy += 48) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(w, gy);
+                ctx.stroke();
+            }
+
+            // Wave Rush top countdown progress bar
+            if (aimConfig.mode === 'wave') {
+                const remRatio = Math.max(0, 1 - ((now - aimState.waveStartTime) / 1000) / aimState.waveDurationSec);
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+                ctx.fillRect(0, 0, w, 6);
+                ctx.fillStyle = remRatio < 0.3 ? '#f43f5e' : pal.target;
+                ctx.fillRect(0, 0, w * remRatio, 6);
+            }
+
+            // Shockwaves
+            for (let i = aimState.shockwaves.length - 1; i >= 0; i--) {
+                const sw = aimState.shockwaves[i];
+                sw.radius += sw.isMiss ? 1.8 : 3.2;
+                sw.alpha -= 0.045;
+                if (sw.alpha <= 0) {
+                    aimState.shockwaves.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = sw.alpha;
+                ctx.strokeStyle = sw.color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                if (sw.isMiss) {
+                    ctx.beginPath();
+                    ctx.moveTo(sw.x - 5, sw.y - 5);
+                    ctx.lineTo(sw.x + 5, sw.y + 5);
+                    ctx.moveTo(sw.x + 5, sw.y - 5);
+                    ctx.lineTo(sw.x - 5, sw.y + 5);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // Particles
+            for (let i = aimState.particles.length - 1; i >= 0; i--) {
+                const pt = aimState.particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.vx *= 0.94;
+                pt.vy *= 0.94;
+                pt.alpha -= 0.038;
+                if (pt.alpha <= 0) {
+                    aimState.particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = pt.alpha;
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Render all active target spheres
+            const isGodlike = aimState.streak >= 10;
+            const targetBaseColor = pal.target;
+
+            aimState.targets.forEach(t => {
+                ctx.save();
+                ctx.shadowColor = isGodlike ? '#f59e0b' : targetBaseColor;
+                ctx.shadowBlur = isGodlike ? 22 : 14;
+                ctx.fillStyle = isGodlike ? '#f59e0b' : targetBaseColor;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.strokeStyle = pal.targetStroke;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, r, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = pal.targetCenter;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, Math.max(5, r * 0.34), 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Floating split / miss callouts
+            for (let i = aimState.callouts.length - 1; i >= 0; i--) {
+                const c = aimState.callouts[i];
+                c.y -= 0.85;
+                c.alpha -= 0.028;
+                if (c.alpha <= 0) {
+                    aimState.callouts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = c.alpha;
+                ctx.font = '700 13px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = c.color;
+                ctx.fillText(c.text, c.x, c.y);
+                ctx.restore();
+            }
+
+            // Custom mouse crosshair when pointer is inside the active arena
+            if (aimConfig.input !== 'stick' && aimState.mouseInside) {
+                drawCustomCrosshair(ctx, aimState.mousePos.x, aimState.mousePos.y, aimConfig.crosshair, pal.mouseCh);
+            }
+
+            // Analog stick reticle
+            if (aimConfig.input === 'stick' || pad) {
+                const rx = aimState.reticlePos.x;
+                const ry = aimState.reticlePos.y;
+                drawCustomCrosshair(ctx, rx, ry, aimConfig.crosshair, pal.stickCh);
+            }
+
+            aimState.rafId = requestAnimationFrame(aimFrameLoop);
+        }
+
+        function drawCustomCrosshair(ctx, x, y, style, color) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 6;
+
+            if (style === 'dot') {
+                ctx.beginPath();
+                ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (style === 'circle') {
+                ctx.beginPath();
+                ctx.arc(x, y, 10, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (style === 'tactical') {
+                const gap = 3;
+                const len = 9;
+                ctx.beginPath();
+                ctx.moveTo(x - len, y - len);
+                ctx.lineTo(x - gap, y - gap);
+                ctx.moveTo(x + gap, y + gap);
+                ctx.lineTo(x + len, y + len);
+                ctx.moveTo(x + len, y - len);
+                ctx.lineTo(x + gap, y - gap);
+                ctx.moveTo(x - gap, y + gap);
+                ctx.lineTo(x - len, y + len);
+                ctx.stroke();
+            } else {
+                // Default 'cross' (Pro Cross)
+                const gap = 4;
+                const len = 11;
+                ctx.beginPath();
+                ctx.moveTo(x - len, y);
+                ctx.lineTo(x - gap, y);
+                ctx.moveTo(x + gap, y);
+                ctx.lineTo(x + len, y);
+                ctx.moveTo(x, y - len);
+                ctx.lineTo(x, y - gap);
+                ctx.moveTo(x, y + gap);
+                ctx.lineTo(x, y + len);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function updateAimHUD() {
+            const progEl = document.getElementById('aim-hud-progress');
+            if (aimConfig.mode === 'time') {
+                const rem = aimState.active
+                    ? Math.max(0, aimConfig.goal - (performance.now() - aimState.startTime) / 1000).toFixed(1)
+                    : aimConfig.goal.toFixed(1);
+                progEl.textContent = `Time: ${rem}s | Hits: ${aimState.hits}`;
+            } else if (aimConfig.mode === 'wave') {
+                const rem = aimState.active
+                    ? Math.max(0, aimState.waveDurationSec - (performance.now() - aimState.waveStartTime) / 1000).toFixed(1)
+                    : aimState.waveDurationSec.toFixed(1);
+                progEl.textContent = `Wave ${aimState.waveNum}/${aimState.waveTotal} (${rem}s) | Hits: ${aimState.hits}`;
+            } else if (aimConfig.mode === 'multi') {
+                progEl.textContent = `Multi-3: ${aimState.hits} / ${aimConfig.goal}`;
+            } else {
+                progEl.textContent = `Progress: ${aimState.hits} / ${aimConfig.goal}`;
+            }
+
+            updateStreakBadge(document.getElementById('aim-hud-streak'), aimState.streak);
+
+            const avgEl = document.getElementById('aim-hud-avg');
+            if (aimState.splits.length > 0) {
+                const avg = Math.round(aimState.splits.reduce((a, b) => a + b, 0) / aimState.splits.length);
+                avgEl.textContent = `Avg Reaction: ${avg} ms`;
+            } else {
+                avgEl.textContent = 'Avg Reaction: -- ms';
+            }
+
+            const total = aimState.hits + aimState.misses;
+            const acc = total > 0 ? ((aimState.hits / total) * 100).toFixed(1) : '100.0';
+            document.getElementById('aim-hud-acc').textContent = `Accuracy: ${acc}%`;
+        }
+
+        // =========================================================================
+        // 5. KEYBOARD & GENRE PRESETS TRAINER (FPS / MOBA / RTS)
+        // =========================================================================
+        const GENRE_PRESETS = {
+            'FPS: Movement & Strafe': [['W'], ['A'], ['S'], ['D'], ['SPACE'], ['Shift'], ['Ctrl']],
+            'FPS: Combat & Utility': [['R'], ['E'], ['F'], ['Q'], ['G'], ['1'], ['2']],
+            'FPS: Tactical Combos': [['Shift', 'E'], ['Ctrl', 'Q'], ['Alt', 'R'], ['Shift', 'R'], ['Ctrl', 'F']],
+
+            'MOBA: Core Abilities': [['Q'], ['W'], ['E'], ['R']],
+            'MOBA: Spells & Camera': [['D'], ['F'], ['SPACE'], ['Tab']],
+            'MOBA: Items & Self-Cast': [['1'], ['2'], ['3'], ['Alt', 'Q'], ['Alt', 'W'], ['Alt', 'E'], ['Alt', 'R']],
+
+            'RTS: Control Groups': [['1'], ['2'], ['3'], ['4'], ['5'], ['Ctrl', '1'], ['Ctrl', '2'], ['Ctrl', '3']],
+            'RTS: Army & Micro': [['A'], ['S'], ['H'], ['Tab'], ['SPACE']],
+            'RTS: Macro & Hotkeys': [['Q'], ['W'], ['E'], ['R'], ['Ctrl', 'A'], ['Shift', 'Q']],
+
+            'General: Mixed Pro': [
+                ['W'], ['A'], ['S'], ['D'], ['Q'], ['E'], ['R'], ['F'], ['SPACE'],
+                ['Ctrl', 'C'], ['Ctrl', 'V'], ['Ctrl', 'R'], ['Shift', 'E'], ['Alt', 'R']
+            ]
+        };
+
+        const keyState = {
+            active: false,
+            goal: 25,
+            hits: 0,
+            misses: 0,
+            streak: 0,
+            splits: [],
+            labels: [],
+            currentCombo: null,
+            spawnTime: 0
+        };
+
+        function renderPresetPoolPills() {
+            const presetName = document.getElementById('key-preset-select').value;
+            const pool = GENRE_PRESETS[presetName] || [];
+            const container = document.getElementById('key-pool-pills');
+            container.innerHTML = pool
+                .map(combo => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-400">${combo.join('+')}</span>`)
+                .join('');
+        }
+
+        function startKeyDrill() {
+            keyState.active = true;
+            keyState.hits = 0;
+            keyState.misses = 0;
+            keyState.streak = 0;
+            keyState.splits = [];
+            keyState.labels = [];
+
+            const btn = document.getElementById('key-start-btn');
+            btn.textContent = 'Abort Drill';
+            btn.className = 'px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-all';
+            document.getElementById('key-stage-subtitle').textContent = 'EXECUTE THE KEYBIND OR COMBO BELOW';
+
+            updateKeyHUD();
+            nextKeyPrompt();
+        }
+
+        function stopKeyDrill(completed = false) {
+            keyState.active = false;
+            const btn = document.getElementById('key-start-btn');
+            btn.textContent = 'Start Drill';
+            btn.className = 'px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-purple-500/20 cursor-pointer transition-all';
+
+            if (completed) {
+                const presetName = document.getElementById('key-preset-select').value;
+                saveSessionRecord('Keybind Preset', `${keyState.goal}p | ${presetName}`, keyState.splits, keyState.labels, keyState.hits, keyState.misses);
+                switchTab('stats');
+            } else {
+                document.getElementById('key-stage-subtitle').textContent = 'PRESS START DRILL TO BEGIN';
+                document.getElementById('keycaps-container').innerHTML =
+                    '<div class="keycap px-10 py-6 rounded-2xl font-mono text-4xl sm:text-5xl font-bold text-slate-200 tracking-wider">READY</div>';
+            }
+        }
+
+        function nextKeyPrompt() {
+            const presetName = document.getElementById('key-preset-select').value;
+            const pool = GENRE_PRESETS[presetName];
+            let choice = pool[Math.floor(Math.random() * pool.length)];
+            if (keyState.currentCombo && pool.length > 1 && choice.join('+') === keyState.currentCombo.join('+')) {
+                choice = pool[(pool.indexOf(choice) + 1) % pool.length];
+            }
+            keyState.currentCombo = choice;
+
+            const container = document.getElementById('keycaps-container');
+            container.innerHTML = choice
+                .map((k, idx) => {
+                    const plus = idx < choice.length - 1 ? '<span class="font-mono text-2xl font-bold text-slate-500">+</span>' : '';
+                    return `<div data-cap="${k}" class="keycap px-8 py-5 rounded-2xl font-mono text-3xl sm:text-5xl font-bold text-white tracking-wider">${k}</div>${plus}`;
+                })
+                .join('');
+
+            keyState.spawnTime = performance.now();
+        }
+
+        function normalizeKeyboardEvent(e) {
+            const code = e.code;
+            if (code === 'Space') return 'SPACE';
+            if (code === 'Tab') return 'Tab';
+            if (code.startsWith('Key')) return code.slice(3).toUpperCase();
+            if (code.startsWith('Digit')) return code.slice(5);
+            if (code.startsWith('Shift')) return 'Shift';
+            if (code.startsWith('Control')) return 'Ctrl';
+            if (code.startsWith('Alt')) return 'Alt';
+            return e.key.toUpperCase();
+        }
+
+        function updateModifierIndicators(e) {
+            const map = [
+                { id: 'mod-ind-ctrl', active: e.ctrlKey },
+                { id: 'mod-ind-shift', active: e.shiftKey },
+                { id: 'mod-ind-alt', active: e.altKey }
+            ];
+            map.forEach(({ id, active }) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = active
+                    ? 'px-2.5 py-1 rounded bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-bold'
+                    : 'px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-500';
+            });
+
+            document.querySelectorAll('#keycaps-container [data-cap]').forEach(cap => {
+                const name = cap.dataset.cap;
+                const held = (name === 'Ctrl' && e.ctrlKey) || (name === 'Shift' && e.shiftKey) || (name === 'Alt' && e.altKey);
+                cap.classList.toggle('keycap-active', held);
+            });
+        }
+
+        function handleKeyDown(e) {
+            if (activeTab !== 'keyboard' || !keyState.active) return;
+            e.preventDefault();
+            updateModifierIndicators(e);
+
+            if (e.repeat) return;
+            const pressedKey = normalizeKeyboardEvent(e);
+            const targetCombo = keyState.currentCombo;
+
+            // Single-modifier prompt (e.g., FPS Strafe Shift or Ctrl)
+            if (targetCombo.length === 1 && ['Shift', 'Ctrl', 'Alt'].includes(targetCombo[0])) {
+                if (pressedKey === targetCombo[0]) {
+                    registerKeySuccess();
+                } else if (!['Shift', 'Ctrl', 'Alt'].includes(pressedKey)) {
+                    registerKeyMiss(pressedKey);
+                }
+                return;
+            }
+
+            // Ignore bare modifier presses while building a chord
+            if (['Shift', 'Ctrl', 'Alt'].includes(pressedKey)) return;
+
+            const heldMods = new Set();
+            if (e.ctrlKey) heldMods.add('Ctrl');
+            if (e.shiftKey) heldMods.add('Shift');
+            if (e.altKey) heldMods.add('Alt');
+
+            const reqMods = new Set(targetCombo.slice(0, -1));
+            const reqMain = targetCombo[targetCombo.length - 1];
+            const modsMatch = heldMods.size === reqMods.size && [...reqMods].every(m => heldMods.has(m));
+
+            if (modsMatch && pressedKey === reqMain) {
+                registerKeySuccess();
+            } else {
+                const chordLabel = [...heldMods, pressedKey].join('+');
+                registerKeyMiss(chordLabel);
+            }
+        }
+
+        function registerKeySuccess() {
+            const rt = performance.now() - keyState.spawnTime;
+            keyState.splits.push(rt);
+            keyState.labels.push(keyState.currentCombo.join('+'));
+            keyState.hits++;
+            keyState.streak++;
+            SoundFX.playHit(keyState.streak);
+
+            document.querySelectorAll('#keycaps-container .keycap').forEach(c => c.classList.add('keycap-success'));
+            spawnDomJuicyBurst(
+                document.getElementById('key-fx-anchor'),
+                document.getElementById('key-stage-wrapper'),
+                true,
+                rt < 220 ? `⚡ ${Math.round(rt)}ms!` : `+${Math.round(rt)}ms`
+            );
+
+            updateKeyHUD();
+
+            if (keyState.hits >= keyState.goal) {
+                setTimeout(() => stopKeyDrill(true), 120);
+                return;
+            }
+            setTimeout(() => {
+                if (keyState.active) nextKeyPrompt();
+            }, 90);
+        }
+
+        function registerKeyMiss(wrongLabel) {
+            keyState.misses++;
+            keyState.streak = 0;
+            SoundFX.playMiss();
+
+            const container = document.getElementById('keycaps-container');
+            container.classList.remove('shake-error');
+            void container.offsetWidth;
+            container.classList.add('shake-error');
+            document.querySelectorAll('#keycaps-container .keycap').forEach(c => c.classList.add('keycap-error'));
+            setTimeout(() => {
+                document.querySelectorAll('#keycaps-container .keycap').forEach(c => c.classList.remove('keycap-error'));
+            }, 220);
+
+            spawnDomJuicyBurst(
+                document.getElementById('key-fx-anchor'),
+                document.getElementById('key-stage-wrapper'),
+                false,
+                `WRONG (${wrongLabel})`
+            );
+            updateKeyHUD();
+        }
+
+        function updateKeyHUD() {
+            document.getElementById('key-hud-progress').textContent = `Progress: ${keyState.hits} / ${keyState.goal}`;
+            updateStreakBadge(document.getElementById('key-hud-streak'), keyState.streak);
+
+            const avgEl = document.getElementById('key-hud-avg');
+            if (keyState.splits.length > 0) {
+                const avg = Math.round(keyState.splits.reduce((a, b) => a + b, 0) / keyState.splits.length);
+                avgEl.textContent = `Avg Reaction: ${avg} ms`;
+            } else {
+                avgEl.textContent = 'Avg Reaction: -- ms';
+            }
+
+            const total = keyState.hits + keyState.misses;
+            const acc = total > 0 ? ((keyState.hits / total) * 100).toFixed(1) : '100.0';
+            document.getElementById('key-hud-acc').textContent = `Accuracy: ${acc}%`;
+        }
+
+        // =========================================================================
+        // 6. CONTROLLER REFLEX DRILL (XBOX & PLAYSTATION FACE / BUMPERS / DPAD)
+        // =========================================================================
+        const CONTROLLER_PROMPTS = [
+            'A / Cross',
+            'B / Circle',
+            'X / Square',
+            'Y / Triangle',
+            'LB / L1',
+            'RB / R1',
+            'DPad-Up',
+            'DPad-Down',
+            'DPad-Left',
+            'DPad-Right'
+        ];
+
+        const ctrlState = {
+            active: false,
+            rafId: null,
+            goal: 25,
+            hits: 0,
+            misses: 0,
+            streak: 0,
+            splits: [],
+            labels: [],
+            currentPrompt: null,
+            spawnTime: 0
+        };
+
+        function startCtrlDrill() {
+            const pad = scanGamepads(false);
+            if (!pad) {
+                showToast('Connect an Xbox or PlayStation controller and press any button first.');
+                return;
+            }
+
+            ctrlState.active = true;
+            ctrlState.hits = 0;
+            ctrlState.misses = 0;
+            ctrlState.streak = 0;
+            ctrlState.splits = [];
+            ctrlState.labels = [];
+
+            const btn = document.getElementById('ctrl-start-btn');
+            btn.textContent = 'Abort Drill';
+            btn.className = 'px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-all';
+
+            updateCtrlHUD();
+            nextCtrlPrompt();
+            ctrlState.rafId = requestAnimationFrame(ctrlPollLoop);
+        }
+
+        function stopCtrlDrill(completed = false) {
+            ctrlState.active = false;
+            if (ctrlState.rafId) {
+                cancelAnimationFrame(ctrlState.rafId);
+                ctrlState.rafId = null;
+            }
+            const btn = document.getElementById('ctrl-start-btn');
+            btn.textContent = 'Start Drill';
+            btn.className = 'px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 cursor-pointer transition-all';
+
+            if (completed) {
+                saveSessionRecord('Controller Drill', `${ctrlState.goal}p | ${gamepadState.connectedName}`, ctrlState.splits, ctrlState.labels, ctrlState.hits, ctrlState.misses);
+                switchTab('stats');
+            } else {
+                document.getElementById('ctrl-prompt-card').textContent = 'READY';
+            }
+        }
+
+        function nextCtrlPrompt() {
+            let choice = CONTROLLER_PROMPTS[Math.floor(Math.random() * CONTROLLER_PROMPTS.length)];
+            if (choice === ctrlState.currentPrompt) {
+                choice = CONTROLLER_PROMPTS[(CONTROLLER_PROMPTS.indexOf(choice) + 1) % CONTROLLER_PROMPTS.length];
+            }
+            ctrlState.currentPrompt = choice;
+            const card = document.getElementById('ctrl-prompt-card');
+            card.textContent = choice;
+            card.classList.remove('keycap-success', 'keycap-error');
+            ctrlState.spawnTime = performance.now();
+        }
+
+        function ctrlPollLoop() {
+            if (!ctrlState.active) return;
+
+            const { newlyPressed } = pollGamepadInput(aimConfig.deadzone);
+            for (const pressed of newlyPressed) {
+                if (pressed === ctrlState.currentPrompt) {
+                    const rt = performance.now() - ctrlState.spawnTime;
+                    ctrlState.splits.push(rt);
+                    ctrlState.labels.push(pressed);
+                    ctrlState.hits++;
+                    ctrlState.streak++;
+                    SoundFX.playHit(ctrlState.streak);
+
+                    const card = document.getElementById('ctrl-prompt-card');
+                    card.classList.add('keycap-success');
+                    spawnDomJuicyBurst(
+                        document.getElementById('ctrl-fx-anchor'),
+                        document.getElementById('ctrl-stage-wrapper'),
+                        true,
+                        rt < 250 ? `⚡ ${Math.round(rt)}ms!` : `+${Math.round(rt)}ms`
+                    );
+
+                    updateCtrlHUD();
+
+                    if (ctrlState.hits >= ctrlState.goal) {
+                        stopCtrlDrill(true);
+                        return;
+                    }
+                    nextCtrlPrompt();
+                    break;
+                } else {
+                    ctrlState.misses++;
+                    ctrlState.streak = 0;
+                    SoundFX.playMiss();
+
+                    const card = document.getElementById('ctrl-prompt-card');
+                    card.classList.remove('shake-error');
+                    void card.offsetWidth;
+                    card.classList.add('shake-error', 'keycap-error');
+                    setTimeout(() => card.classList.remove('keycap-error'), 220);
+
+                    spawnDomJuicyBurst(
+                        document.getElementById('ctrl-fx-anchor'),
+                        document.getElementById('ctrl-stage-wrapper'),
+                        false,
+                        `WRONG (${pressed})`
+                    );
+                    updateCtrlHUD();
+                }
+            }
+
+            ctrlState.rafId = requestAnimationFrame(ctrlPollLoop);
+        }
+
+        function updateCtrlHUD() {
+            document.getElementById('ctrl-hud-progress').textContent = `Progress: ${ctrlState.hits} / ${ctrlState.goal}`;
+            updateStreakBadge(document.getElementById('ctrl-hud-streak'), ctrlState.streak);
+
+            const avgEl = document.getElementById('ctrl-hud-avg');
+            if (ctrlState.splits.length > 0) {
+                const avg = Math.round(ctrlState.splits.reduce((a, b) => a + b, 0) / ctrlState.splits.length);
+                avgEl.textContent = `Avg Reaction: ${avg} ms`;
+            } else {
+                avgEl.textContent = 'Avg Reaction: -- ms';
+            }
+
+            const total = ctrlState.hits + ctrlState.misses;
+            const acc = total > 0 ? ((ctrlState.hits / total) * 100).toFixed(1) : '100.0';
+            document.getElementById('ctrl-hud-acc').textContent = `Accuracy: ${acc}%`;
+        }
+
+        function stopAllActiveDrills() {
+            if (aimState.active) stopAimDrill(false);
+            if (keyState.active) stopKeyDrill(false);
+            if (ctrlState.active) stopCtrlDrill(false);
+        }
+
+        // =========================================================================
+        // 7. TELEMETRY & STATISTICS REPORT DASHBOARD
+        // =========================================================================
+        function renderStatsDashboard(inspectedIndex = null) {
+            const emptyEl = document.getElementById('stats-empty');
+            const contentEl = document.getElementById('stats-content');
+
+            if (sessionHistory.length === 0) {
+                emptyEl.classList.remove('hidden');
+                contentEl.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            contentEl.classList.remove('hidden');
+
+            const idx = inspectedIndex !== null ? inspectedIndex : sessionHistory.length - 1;
+            const s = sessionHistory[idx];
+
+            document.getElementById('kpi-avg').textContent = `${s.avgMs} ms`;
+            document.getElementById('kpi-best').textContent = `${s.bestMs} ms`;
+            document.getElementById('kpi-acc').textContent = `${s.accuracy}%`;
+            document.getElementById('kpi-std').textContent = `±${s.stdMs} ms`;
+
+            // Fastest & bottleneck diagnostic
+            let fastestIdx = 0;
+            let slowestIdx = 0;
+            s.splits.forEach((val, i) => {
+                if (val < s.splits[fastestIdx]) fastestIdx = i;
+                if (val > s.splits[slowestIdx]) slowestIdx = i;
+            });
+
+            document.getElementById('bottleneck-banner').innerHTML =
+                `<span class="text-slate-400">Session (${s.timestamp} — ${s.mode} [${s.config}]):</span> ` +
+                `<span class="text-emerald-400 font-bold">Fastest: ${s.labels[fastestIdx]} (${s.splits[fastestIdx]} ms)</span> &nbsp;|&nbsp; ` +
+                `<span class="text-amber-400 font-bold">Bottleneck: ${s.labels[slowestIdx]} (${s.splits[slowestIdx]} ms)</span> &nbsp;|&nbsp; ` +
+                `<span class="text-cyan-400 font-bold">Throughput: ${s.apm} actions/min</span>`;
+
+            // Split curve chart
+            const ctxSplits = document.getElementById('chart-splits').getContext('2d');
+            if (splitsChartInstance) splitsChartInstance.destroy();
+            const isSteam = currentTheme === 'steam';
+            const pal = getThemePalette();
+
+            splitsChartInstance = new Chart(ctxSplits, {
+                type: 'line',
+                data: {
+                    labels: s.labels,
+                    datasets: [{
+                        label: 'Reaction (ms)',
+                        data: s.splits,
+                        borderColor: pal.chartLine,
+                        backgroundColor: pal.chartFill,
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        tension: 0.25,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: pal.chartTick, font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } },
+                        y: { ticks: { color: pal.chartTick, font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } }
+                    }
+                }
+            });
+
+            // Historical bar chart
+            const recent = sessionHistory.slice(-15);
+            const ctxHist = document.getElementById('chart-history').getContext('2d');
+            if (historyChartInstance) historyChartInstance.destroy();
+            historyChartInstance = new Chart(ctxHist, {
+                type: 'bar',
+                data: {
+                    labels: recent.map((_, i) => `#${sessionHistory.length - recent.length + i + 1}`),
+                    datasets: [{
+                        label: 'Avg Reaction (ms)',
+                        data: recent.map(item => item.avgMs),
+                        backgroundColor: pal.chartBar,
+                        borderRadius: isSteam || currentTheme === 'nes' ? 2 : 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: pal.chartTick, font: { size: 10 } }, grid: { display: false } },
+                        y: { ticks: { color: pal.chartTick, font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' } }
+                    }
+                }
+            });
+
+            // Session table
+            const tbody = document.getElementById('history-tbody');
+            tbody.innerHTML = sessionHistory
+                .slice()
+                .reverse()
+                .map((row, revIdx) => {
+                    const realIdx = sessionHistory.length - 1 - revIdx;
+                    const activeRow = realIdx === idx ? 'bg-slate-800/70' : 'hover:bg-slate-800/40';
+                    return `<tr data-sidx="${realIdx}" class="${activeRow} cursor-pointer transition-colors">
+                        <td class="px-4 py-2 text-slate-400">${row.timestamp}</td>
+                        <td class="px-4 py-2 font-bold text-white">${row.mode}</td>
+                        <td class="px-4 py-2 text-slate-300">${row.config}</td>
+                        <td class="px-4 py-2 text-cyan-400 font-bold">${row.avgMs} ms</td>
+                        <td class="px-4 py-2 text-emerald-400">${row.bestMs} ms</td>
+                        <td class="px-4 py-2 text-purple-400">${row.accuracy}%</td>
+                        <td class="px-4 py-2 text-amber-400">${row.apm}</td>
+                    </tr>`;
+                })
+                .join('');
+
+            tbody.querySelectorAll('tr').forEach(tr => {
+                tr.addEventListener('click', () => renderStatsDashboard(Number(tr.dataset.sidx)));
+            });
+        }
+
+        function triggerDownload(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        // =========================================================================
+        // 8. INITIALIZATION & UI EVENT WIRING
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sidebar Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // Audio & Theme Controls
+            document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+                SoundFX.enabled = !SoundFX.enabled;
+                document.getElementById('sound-status-label').textContent = SoundFX.enabled ? 'Audio: ON' : 'Audio: OFF';
+                showToast(SoundFX.enabled ? 'Audio synthesizer enabled' : 'Audio muted');
+            });
+
+            document.getElementById('theme-select').addEventListener('change', e => {
+                const next = e.target.value;
+                applyTheme(next);
+                const names = {
+                    cyber: 'Cyber',
+                    steam: 'Classic 2003 Steam',
+                    vice: 'GTA 6 / Vice City',
+                    nes: 'NES (1985)',
+                    snes: 'SNES',
+                    google: 'Google'
+                };
+                showToast(`Switched to ${names[next] || 'Cyber'} theme`);
+            });
+
+            document.getElementById('detect-gamepad-btn').addEventListener('click', () => scanGamepads(true));
+
+            // Aim Option Segmented Buttons
+            document.querySelectorAll('.aim-opt-mode').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    aimConfig.mode = btn.dataset.mode;
+                    aimConfig.goal = Number(btn.dataset.val);
+                    document.querySelectorAll('.aim-opt-mode').forEach(b => {
+                        b.className = b === btn
+                            ? 'aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer'
+                            : 'aim-opt-mode px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                    updateAimHUD();
+                });
+            });
+
+            document.querySelectorAll('.aim-opt-size').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    aimConfig.size = btn.dataset.val;
+                    document.querySelectorAll('.aim-opt-size').forEach(b => {
+                        b.className = b === btn
+                            ? 'aim-opt-size px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer'
+                            : 'aim-opt-size px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.aim-opt-motion').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    aimConfig.motion = btn.dataset.val;
+                    document.querySelectorAll('.aim-opt-motion').forEach(b => {
+                        b.className = b === btn
+                            ? 'aim-opt-motion px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer'
+                            : 'aim-opt-motion px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.aim-opt-input').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    aimConfig.input = btn.dataset.val;
+                    document.querySelectorAll('.aim-opt-input').forEach(b => {
+                        b.className = b === btn
+                            ? 'aim-opt-input px-2.5 py-1 text-xs font-mono rounded-md bg-amber-500 text-slate-950 font-bold cursor-pointer'
+                            : 'aim-opt-input px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.aim-opt-crosshair').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    aimConfig.crosshair = btn.dataset.val;
+                    document.querySelectorAll('.aim-opt-crosshair').forEach(b => {
+                        b.className = b === btn
+                            ? 'aim-opt-crosshair px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-500 text-slate-950 font-bold cursor-pointer'
+                            : 'aim-opt-crosshair px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                });
+            });
+
+            // Live Stick Sensitivity & Deadzone Sliders
+            document.getElementById('slider-stick-sens').addEventListener('input', e => {
+                aimConfig.stickSens = Number(e.target.value);
+                document.getElementById('val-stick-sens').textContent = aimConfig.stickSens.toFixed(1);
+            });
+
+            document.getElementById('slider-stick-dz').addEventListener('input', e => {
+                aimConfig.deadzone = Number(e.target.value);
+                document.getElementById('val-stick-dz').textContent = aimConfig.deadzone.toFixed(2);
+            });
+
+            // Aim Start / Abort & Arena Pointer Events
+            document.getElementById('aim-start-btn').addEventListener('click', () => {
+                if (aimState.active) stopAimDrill(false);
+                else startAimDrill();
+            });
+
+            const aimCanvas = document.getElementById('aim-canvas');
+            aimCanvas.addEventListener('mousemove', e => {
+                const rect = aimCanvas.getBoundingClientRect();
+                aimState.mousePos.x = e.clientX - rect.left;
+                aimState.mousePos.y = e.clientY - rect.top;
+                aimState.mouseInside = true;
+            });
+            aimCanvas.addEventListener('mouseleave', () => {
+                aimState.mouseInside = false;
+            });
+            aimCanvas.addEventListener('mousedown', e => {
+                if (e.button !== 0 || !aimState.active || aimConfig.input === 'stick') return;
+                const rect = aimCanvas.getBoundingClientRect();
+                attemptAimShot(e.clientX - rect.left, e.clientY - rect.top);
+            });
+
+            // Keybind Presets Controls
+            document.getElementById('key-preset-select').addEventListener('change', () => {
+                renderPresetPoolPills();
+                if (keyState.active) nextKeyPrompt();
+            });
+
+            document.querySelectorAll('.key-opt-count').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    keyState.goal = Number(btn.dataset.val);
+                    document.querySelectorAll('.key-opt-count').forEach(b => {
+                        b.className = b === btn
+                            ? 'key-opt-count px-2.5 py-1 text-xs font-mono rounded-md bg-purple-600 text-white font-bold cursor-pointer'
+                            : 'key-opt-count px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                    updateKeyHUD();
+                });
+            });
+
+            document.getElementById('key-start-btn').addEventListener('click', () => {
+                if (keyState.active) stopKeyDrill(false);
+                else startKeyDrill();
+            });
+
+            window.addEventListener('keydown', handleKeyDown);
+            window.addEventListener('keyup', e => {
+                if (activeTab === 'keyboard' && keyState.active) updateModifierIndicators(e);
+            });
+
+            // Controller Drill Controls
+            document.querySelectorAll('.ctrl-opt-count').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    ctrlState.goal = Number(btn.dataset.val);
+                    document.querySelectorAll('.ctrl-opt-count').forEach(b => {
+                        b.className = b === btn
+                            ? 'ctrl-opt-count px-2.5 py-1 text-xs font-mono rounded-md bg-amber-500 text-slate-950 font-bold cursor-pointer'
+                            : 'ctrl-opt-count px-2.5 py-1 text-xs font-mono rounded-md text-slate-400 hover:text-white cursor-pointer';
+                    });
+                    updateCtrlHUD();
+                });
+            });
+
+            document.getElementById('ctrl-start-btn').addEventListener('click', () => {
+                if (ctrlState.active) stopCtrlDrill(false);
+                else startCtrlDrill();
+            });
+
+            // Export & Reset Telemetry
+            document.getElementById('export-json-btn').addEventListener('click', () => {
+                if (!sessionHistory.length) return showToast('No data to export');
+                triggerDownload('nexus_reflex_telemetry.json', JSON.stringify(sessionHistory, null, 2), 'application/json');
+            });
+
+            document.getElementById('export-csv-btn').addEventListener('click', () => {
+                if (!sessionHistory.length) return showToast('No data to export');
+                const header = 'Timestamp,Mode,Config,AvgMs,BestMs,StdDevMs,Accuracy,APM,Hits,Misses\n';
+                const rows = sessionHistory
+                    .map(s => `"${s.timestamp}","${s.mode}","${s.config}",${s.avgMs},${s.bestMs},${s.stdMs},${s.accuracy},${s.apm},${s.hits},${s.misses}`)
+                    .join('\n');
+                triggerDownload('nexus_reflex_telemetry.csv', header + rows, 'text/csv');
+            });
+
+            document.getElementById('clear-stats-btn').addEventListener('click', () => {
+                sessionHistory = [];
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (err) {
+                    // Ignore
+                }
+                renderStatsDashboard();
+                showToast('Telemetry history cleared');
+            });
+
+            window.addEventListener('resize', () => {
+                if (activeTab === 'aim') resizeAimCanvas();
+            });
+
+            // Initial boot
+            renderPresetPoolPills();
+            resizeAimCanvas();
+            scanGamepads(false);
+            applyTheme(currentTheme);
+        });
+    </script>
+</body>
+</html>
